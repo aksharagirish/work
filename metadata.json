@@ -1,0 +1,6 @@
+{
+  "name": "IWCMPQC 2027 — Post-Quantum Cryptography Conference",
+  "description": "International Workshop and Conference on Mathematical Models for Post-Quantum Cryptography and its Applications, 22–27 February 2027, jointly organized by GRI Dindigul and CUSAT Kochi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

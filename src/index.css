@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #07152F;
+  --color-navy-900: #102B5C;
+  --color-navy-800: #183973;
+  --color-teal-accent: #19C6B5;
+  --color-teal-deep: #0B7A70;
+  --color-cyan-soft: #73DCE8;
+  --color-surface-alt: #F3F6FB;
+  --color-ink: #17243A;
+  --color-ink-muted: #4A5B76;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle hero entrance animations (compositor-only, respecting reduced motion) */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.animate-hero-delay-2 {
+  animation-delay: 160ms;
+}
+
+.animate-hero-delay-3 {
+  animation-delay: 240ms;
+}
+
+@keyframes subtleDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.01);
+  }
+  50% {
+    transform: translate3d(-10px, -6px, 0) scale(1.03);
+  }
+}
+
+.animate-subtle-drift {
+  animation: subtleDrift 22s ease-in-out infinite;
+}
+
+/* Scroll reveal helper: content remains visible by default if JS hasn't hidden it */
+.reveal-section {
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fine architectural coordinate grid background */
+.bg-math-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 43, 92, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 43, 92, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-math-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(115, 220, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(115, 220, 232, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-in,
+  .animate-subtle-drift {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-section {
+    transition: none !important;
+  }
+  .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
