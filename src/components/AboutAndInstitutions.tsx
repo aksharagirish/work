@@ -105,7 +105,7 @@ export function AboutAndInstitutions() {
       {/* Organizing Institutions */}
       <section
         id="institutions"
-        className="border-y border-slate-200/80 bg-[#F3F6FB] bg-math-grid py-20 sm:py-28"
+        className="border-t border-slate-200/80 bg-[#F3F6FB] bg-math-grid pt-20 pb-12 sm:pt-28 sm:pb-14"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <RevealSection>

@@ -12,7 +12,6 @@ import { Navbar } from './components/Navbar';
 import { PartnersSection } from './components/PartnersSection';
 import { PeopleSection } from './components/PeopleSection';
 import { RegistrationSection } from './components/RegistrationSection';
-import { ResearchVisualsBand } from './components/ResearchVisualsBand';
 import { TopicsSection } from './components/TopicsSection';
 
 export default function App() {
@@ -29,7 +28,6 @@ export default function App() {
         <Hero />
         <AboutAndInstitutions />
         <PartnersSection />
-        <ResearchVisualsBand />
         <TopicsSection />
         <CallForPapersSection />
         <RegistrationSection />
