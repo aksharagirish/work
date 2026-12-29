@@ -125,17 +125,17 @@ export const ORGANIZING_PARTNERS: PartnerOrganization[] = [
     id: 'gri',
     name: 'The Gandhigram Rural Institute (GRI)',
     displayLabel: 'GRI',
-    subtitle: 'Deemed to be University · Dindigul · Workshop Host (22–24 Feb 2027)',
+    subtitle: '22–24 February 2027',
     tier: 'host',
-    logoAlt: 'Official logo of The Gandhigram Rural Institute (GRI), Deemed to be University',
+    logoAlt: 'Official emblem of The Gandhigram Rural Institute (GRI), Deemed to be University',
   },
   {
     id: 'cusat',
     name: 'Cochin University of Science and Technology (CUSAT)',
     displayLabel: 'CUSAT',
-    subtitle: 'Kochi, Kerala · Conference Host (25–27 Feb 2027)',
+    subtitle: '25–27 February 2027',
     tier: 'host',
-    logoAlt: 'Official logo of Cochin University of Science and Technology (CUSAT)',
+    logoAlt: 'Official emblem of Cochin University of Science and Technology (CUSAT)',
   },
 ];
 
@@ -159,10 +159,10 @@ export const ASSOCIATED_ORGANIZATIONS: PartnerOrganization[] = [
     logoAlt: 'South Indian Bank logo',
   },
   {
-    id: 'greenfn',
-    name: 'greenfn',
+    id: 'greenfi',
+    name: 'greenfi',
     tier: 'associated',
-    logoAlt: 'greenfn logo',
+    logoAlt: 'greenfi logo',
   },
   {
     id: 'gccoss',
@@ -177,10 +177,10 @@ export const ASSOCIATED_ORGANIZATIONS: PartnerOrganization[] = [
     logoAlt: 'ageless logo',
   },
   {
-    id: 'ssofia',
-    name: 'ssofia',
+    id: 'sofia-systems-network',
+    name: 'sofia Systems Network',
     tier: 'associated',
-    logoAlt: 'ssofia logo',
+    logoAlt: 'sofia Systems Network logo',
   },
 ];
 
