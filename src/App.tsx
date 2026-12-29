@@ -16,18 +16,18 @@ import { TopicsSection } from './components/TopicsSection';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-[#17243A]">
+    <div className="min-h-screen bg-white text-[#1A2740]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-[#19C6B5] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#07152F]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-[#1D8A99] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
       <Navbar />
       <main id="main-content">
         <Hero />
-        <AboutAndInstitutions />
         <PartnersSection />
+        <AboutAndInstitutions />
         <TopicsSection />
         <CallForPapersSection />
         <RegistrationSection />

@@ -5,9 +5,6 @@ export const CONFERENCE_EMAIL = 'icmpqc2027@gmail.com';
 export const HERO_IMAGE = '/src/assets/images/hero_quantum_lattice_1798435235683.jpg';
 export const ABOUT_IMAGE = '/src/assets/images/about_topology_sculpture_1798435237087.jpg';
 export const INDUSTRY_IMAGE = '/src/assets/images/industry_matrix_band_1798435237602.jpg';
-export const QUANTUM_IMAGE = '/src/assets/images/quantum_computing_core_1798521774270.jpg';
-export const MODELLING_IMAGE = '/src/assets/images/math_modelling_surface_1798521775687.jpg';
-export const PQC_PRISM_IMAGE = '/src/assets/images/pqc_lattice_prism_1798521773463.jpg';
 
 export interface HighlightItem {
   value: string;
@@ -46,8 +43,6 @@ export interface InstitutionProfile {
   description: string[];
   bullets?: string[];
   highlightMeta: string;
-  logoSrc?: string;
-  logoAlt?: string;
   campusImageSrc?: string;
   campusImageAlt?: string;
 }
@@ -57,8 +52,8 @@ export const INSTITUTIONS: InstitutionProfile[] = [
     code: 'A',
     shortName: 'GRI, Dindigul',
     name: 'The Gandhigram Rural Institute (GRI)',
-    role: 'Deemed to be University · Workshop Host (22–24 Feb 2027)',
-    highlightMeta: 'Founded 1956 · NAAC ‘A’ Grade',
+    role: 'Deemed to be University · International Workshop: 22–24 February 2027',
+    highlightMeta: 'Founded 1956 · Deemed University 1976 · NAAC ‘A’ Grade',
     description: [
       'Founded in 1956 by Dr. G. Ramachandran and Dr. T. S. Soundaram Ramachandran based on Mahatma Gandhi’s Nai Talim philosophy.',
       'The institute pioneers rural higher education by organically integrating teaching, research, and extension.',
@@ -69,8 +64,8 @@ export const INSTITUTIONS: InstitutionProfile[] = [
     code: 'B',
     shortName: 'CUSAT, Kochi',
     name: 'Cochin University of Science and Technology (CUSAT)',
-    role: 'University Host · Conference Host (25–27 Feb 2027)',
-    highlightMeta: 'Constituted 1971 · Government of Kerala',
+    role: 'International Conference: 25–27 February 2027',
+    highlightMeta: 'Constituted 1971 · World-Ranked University',
     description: [
       'Constituted in 1971 by an Act of the Government of Kerala.',
       'A premier world-ranking university dedicated to advanced studies and cutting-edge research in applied sciences, engineering, and technology.',
@@ -100,7 +95,7 @@ export const INSTITUTIONS: InstitutionProfile[] = [
     shortName: 'DoM, CUSAT',
     name: 'Department of Mathematics, CUSAT',
     role: 'Organizing Department · Centre of Excellence',
-    highlightMeta: 'Established 1976 · M.Sc. & Ph.D.',
+    highlightMeta: 'Established 1976 · Centre of Excellence',
     description: [
       'Established in 1976 as a Centre of Excellence in mathematical sciences and applications.',
       'Conducts prestigious M.Sc. and Ph.D. programmes.',
@@ -115,27 +110,30 @@ export interface PartnerOrganization {
   name: string;
   displayLabel?: string;
   subtitle?: string;
+  eventLine?: string;
   tier: 'host' | 'associated';
-  logoSrc?: string;
+  logoSrc: string;
   logoAlt: string;
 }
 
 export const ORGANIZING_PARTNERS: PartnerOrganization[] = [
   {
     id: 'gri',
-    name: 'The Gandhigram Rural Institute (GRI)',
+    name: 'CMMQC, The Gandhigram Rural Institute (GRI), Deemed to be University, Dindigul',
     displayLabel: 'GRI',
-    subtitle: '22–24 February 2027',
+    eventLine: 'International Workshop: 22–24 February 2027',
     tier: 'host',
-    logoAlt: 'Official emblem of The Gandhigram Rural Institute (GRI), Deemed to be University',
+    logoSrc: '/logos/gri-logo.png',
+    logoAlt: 'The Gandhigram Rural Institute (GRI) logo',
   },
   {
     id: 'cusat',
-    name: 'Cochin University of Science and Technology (CUSAT)',
+    name: 'Department of Mathematics, Cochin University of Science and Technology (CUSAT), Kochi',
     displayLabel: 'CUSAT',
-    subtitle: '25–27 February 2027',
+    eventLine: 'International Conference: 25–27 February 2027',
     tier: 'host',
-    logoAlt: 'Official emblem of Cochin University of Science and Technology (CUSAT)',
+    logoSrc: '/logos/cusat-logo.png',
+    logoAlt: 'Cochin University of Science and Technology (CUSAT) logo',
   },
 ];
 
@@ -144,75 +142,52 @@ export const ASSOCIATED_ORGANIZATIONS: PartnerOrganization[] = [
     id: 'kireap',
     name: 'KIREAP',
     tier: 'associated',
+    logoSrc: '/logos/kireap.png',
     logoAlt: 'KIREAP logo',
   },
   {
     id: 'geojit',
-    name: 'GEOJIT',
+    name: 'Geojit',
+    subtitle: 'People You Prosper With',
     tier: 'associated',
-    logoAlt: 'GEOJIT logo',
+    logoSrc: '/logos/geojit.png',
+    logoAlt: 'Geojit — People You Prosper With logo',
   },
   {
     id: 'south-indian-bank',
     name: 'South Indian Bank',
     tier: 'associated',
+    logoSrc: '/logos/south-indian-bank.png',
     logoAlt: 'South Indian Bank logo',
   },
   {
     id: 'greenfi',
-    name: 'greenfi',
+    name: 'Greenfi',
     tier: 'associated',
-    logoAlt: 'greenfi logo',
+    logoSrc: '/logos/greenfi.png',
+    logoAlt: 'Greenfi logo',
   },
   {
     id: 'gccoss',
     name: 'GCCOSS',
+    subtitle: 'Geojit CUSAT Centre of Sustainability Studies',
     tier: 'associated',
-    logoAlt: 'GCCOSS logo',
+    logoSrc: '/logos/gccoss.png',
+    logoAlt: 'GCCOSS — Geojit CUSAT Centre of Sustainability Studies logo',
   },
   {
     id: 'ageless',
-    name: 'ageless',
+    name: 'Ageless',
     tier: 'associated',
-    logoAlt: 'ageless logo',
+    logoSrc: '/logos/ageless.png',
+    logoAlt: 'Ageless logo',
   },
   {
-    id: 'sofia-systems-network',
-    name: 'sofia Systems Network',
+    id: 'sofiaa',
+    name: 'Sofiaa Systems Network',
     tier: 'associated',
-    logoAlt: 'sofia Systems Network logo',
-  },
-];
-
-export interface ResearchVisualPillar {
-  number: string;
-  title: string;
-  caption: string;
-  imageSrc: string;
-  imageAlt: string;
-}
-
-export const RESEARCH_VISUAL_PILLARS: ResearchVisualPillar[] = [
-  {
-    number: '01',
-    title: 'Mathematical Modelling',
-    caption: 'Abstract algebra, linear algebra, functional analysis, fuzzy logic, and numerical methods underpinning resilient security frameworks.',
-    imageSrc: MODELLING_IMAGE,
-    imageAlt: 'Sculpted dark slate hyperbolic saddle surface with fine cyan parametric coordinate contours representing mathematical modelling',
-  },
-  {
-    number: '02',
-    title: 'Quantum Computing & Dynamics',
-    caption: 'Interdisciplinary investigations spanning quantum computing, quantum dynamics, and algorithmic developments for emerging technologies.',
-    imageSrc: QUANTUM_IMAGE,
-    imageAlt: 'Precision concentric metallic and electric teal cryogenic ring geometry representing quantum computing dynamics',
-  },
-  {
-    number: '03',
-    title: 'Post-Quantum Cryptography',
-    caption: 'Lattice-based, multivariate, isogeny-based, and code-based cryptographic primitives engineered for the post-quantum era.',
-    imageSrc: PQC_PRISM_IMAGE,
-    imageAlt: 'Interlocking frosted optical glass polyhedral prisms connected by fine geometric lattice vectors representing post-quantum cryptography',
+    logoSrc: '/logos/sofiaa.png',
+    logoAlt: 'Sofiaa Systems Network logo',
   },
 ];
 
@@ -286,19 +261,19 @@ export const RESEARCH_TOPICS: ResearchTopic[] = [
   },
   {
     number: '08',
-    title: 'Spectral Graph Theory & Algebraic Graph Theory',
-    track: 'analysis',
-    trackLabel: 'Analysis & Spectral',
-    symbol: 'L = D − A',
-    keywords: ['Graph Laplacian', 'Algebraic Connectivity', 'Network Spectra'],
-  },
-  {
-    number: '09',
     title: 'Combinatorial & Fuzzy Optimization',
     track: 'models',
     trackLabel: 'Models & Data',
     symbol: 'μ_A(x) ∈ [0, 1]',
     keywords: ['Discrete Structures', 'Membership Functions', 'Optimization Under Uncertainty'],
+  },
+  {
+    number: '09',
+    title: 'Spectral Graph Theory & Algebraic Graph Theory',
+    track: 'analysis',
+    trackLabel: 'Analysis & Spectral',
+    symbol: 'L = D − A',
+    keywords: ['Graph Laplacian', 'Algebraic Connectivity', 'Network Spectra'],
   },
   {
     number: '10',
@@ -416,7 +391,7 @@ export const DAY3_TIERS: Day3Tier[] = [
   },
   {
     category: 'Researchers',
-    subtitle: 'Ph.D. / Post-Doctoral Scholars',
+    subtitle: 'Ph.D. / Post-Doc',
     fee: '₹750',
   },
   {
@@ -448,13 +423,13 @@ export const IMPORTANT_DATES: ImportantDate[] = [
   {
     step: '03',
     date: '22–24 February 2027',
-    label: 'Workshop',
+    label: 'International Workshop',
     detail: 'CMMQC, The Gandhigram Rural Institute (GRI), Dindigul.',
   },
   {
     step: '04',
     date: '25–27 February 2027',
-    label: 'Conference',
+    label: 'International Conference',
     detail: 'Department of Mathematics, CUSAT, Kochi.',
   },
 ];
@@ -473,7 +448,7 @@ export const ORGANIZING_LEADERSHIP: CommitteeGroup[] = [
   {
     role: 'Chief Patron',
     members: [
-      { name: 'Dr. M. Junaid Bushiri', affiliation: 'Vice-Chancellor (i/c), CUSAT' },
+      { name: 'Dr. M. Junaid Bushiri', affiliation: 'Vice-Chancellor i/c, CUSAT' },
     ],
   },
   {
@@ -483,22 +458,22 @@ export const ORGANIZING_LEADERSHIP: CommitteeGroup[] = [
     ],
   },
   {
-    role: 'Convenor',
-    members: [
-      { name: 'Dr. Tanushree Pandit', affiliation: 'Assistant Professor, DoM, CUSAT' },
-    ],
-  },
-  {
-    role: 'Joint-Convenor(s)',
-    members: [
-      { name: 'Dr. Aparna Lakshmanan', affiliation: 'Professor, DoM, CUSAT' },
-      { name: 'Dr. V. B. Kiran Kumar', affiliation: 'Assistant Professor, DoM, CUSAT' },
-    ],
-  },
-  {
     role: 'Organizing Secretary',
     members: [
       { name: 'Dr. Shery Fernandez', affiliation: 'Professor & Head, DoM, CUSAT' },
+    ],
+  },
+  {
+    role: 'Convenor',
+    members: [
+      { name: 'Dr. Tanushree Pandit', affiliation: 'Asst. Professor, DoM, CUSAT' },
+    ],
+  },
+  {
+    role: 'Joint-Convenors',
+    members: [
+      { name: 'Dr. Aparna Lakshmanan', affiliation: 'Professor, DoM, CUSAT' },
+      { name: 'Dr. V. B. Kiran Kumar', affiliation: 'Asst. Professor, DoM, CUSAT' },
     ],
   },
   {
@@ -510,11 +485,11 @@ export const ORGANIZING_LEADERSHIP: CommitteeGroup[] = [
 ];
 
 export const ORGANIZING_TEAM_MEMBERS: CommitteeMember[] = [
-  { name: 'Dr. A. Noufal', affiliation: 'Associate Professor, DoM, CUSAT' },
-  { name: 'Dr. Ambily A. A.', affiliation: 'Assistant Professor, DoM, CUSAT' },
-  { name: 'Dr. Tathagata Banerjee', affiliation: 'Assistant Professor, DoM, CUSAT' },
-  { name: 'Dr. Shankar P.', affiliation: 'Assistant Professor, DoM, CUSAT' },
-  { name: 'Dr. Linu Pinto', affiliation: 'Assistant Professor, DoM, CUSAT' },
+  { name: 'Dr. A. Noufal', affiliation: 'DoM, CUSAT' },
+  { name: 'Dr. Ambily A. A.', affiliation: 'DoM, CUSAT' },
+  { name: 'Dr. Tathagata Banerjee', affiliation: 'DoM, CUSAT' },
+  { name: 'Dr. Shankar P.', affiliation: 'DoM, CUSAT' },
+  { name: 'Dr. Linu Pinto', affiliation: 'DoM, CUSAT' },
 ];
 
 export interface SpeakerEntry {
@@ -530,7 +505,7 @@ export const INVITED_SPEAKERS: SpeakerEntry[] = [
   {
     number: '01',
     name: 'Prof. Stefano Serra-Capizzano',
-    affiliation: 'Department of Science and Technology, University of Insubria, Italy',
+    affiliation: 'University of Insubria, Italy',
     initials: 'SS',
     region: 'International',
   },
@@ -578,52 +553,24 @@ export const INVITED_SPEAKERS: SpeakerEntry[] = [
   },
   {
     number: '08',
-    name: 'Dr. Manish K Gupta',
-    affiliation: 'Kaushalya: The Skill University, Ahmedabad',
-    initials: 'MG',
-    region: 'India',
-  },
-  {
-    number: '09',
-    name: 'Jayadev Sekhar',
-    affiliation: 'Muthoot Institute of Technology and Science, Kochi',
-    initials: 'JS',
-    region: 'India',
-  },
-  {
-    number: '10',
-    name: 'Dr. Morteza Saberi Kamarposhti',
-    affiliation: 'Sunway University, Malaysia',
-    initials: 'MK',
+    name: 'Dr. Chao Zhang',
+    affiliation: 'Shanxi University, China',
+    initials: 'CZ',
     region: 'International',
   },
   {
-    number: '11',
-    name: 'Dr. Binayak S. Choudhury',
-    affiliation: 'IIEST, Shibpur',
-    initials: 'BC',
-    region: 'India',
+    number: '09',
+    name: 'Dr. Tan Chee Pin',
+    affiliation: 'Monash University, Malaysia',
+    initials: 'TC',
+    region: 'International',
   },
   {
-    number: '12',
-    name: 'Dr. V. Natarajan',
-    affiliation: 'SETS Chennai',
-    initials: 'VN',
-    region: 'India',
-  },
-  {
-    number: '13',
-    name: 'Dr. S. Sountharrajan',
-    affiliation: 'Amrita Vishwa Vidyapeetham, Chennai',
-    initials: 'SS',
-    region: 'India',
-  },
-  {
-    number: '14',
-    name: 'Dr. Sanjit Chatterjee',
-    affiliation: 'IISc Bangalore',
-    initials: 'SC',
-    region: 'India',
+    number: '10',
+    name: 'Dr. Igor Rotin',
+    affiliation: 'BwBM Germany',
+    initials: 'IR',
+    region: 'International',
   },
 ];
 

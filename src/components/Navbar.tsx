@@ -11,17 +11,16 @@ const PRIMARY_NAV = [
 ];
 
 const MOBILE_ALL_LINKS = [
+  { label: 'Partners & Organizers', href: '#partners' },
   { label: 'About', href: '#about' },
-  { label: 'Organizing Institutions', href: '#institutions' },
-  { label: 'Partners & Associates', href: '#partners' },
-  { label: 'Research Topics', href: '#topics' },
+  { label: 'Institutions', href: '#institutions' },
+  { label: 'Topics', href: '#topics' },
   { label: 'Call for Papers', href: '#call-for-papers' },
-  { label: 'Guidelines', href: '#guidelines' },
   { label: 'Registration & Fees', href: '#registration' },
   { label: 'Day 3 Industry Pass', href: '#day-3-pass' },
   { label: 'Important Dates', href: '#dates' },
-  { label: 'Organizing Committee', href: '#committee' },
   { label: 'Invited Speakers', href: '#speakers' },
+  { label: 'Organizing Committee', href: '#committee' },
   { label: 'Advisory Committee', href: '#advisory' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -32,9 +31,7 @@ export function Navbar() {
   const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -77,15 +74,15 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? 'bg-[#07152F]/96 border-b border-white/10 backdrop-blur-md'
-          : 'bg-[#07152F]/70 border-b border-white/5 backdrop-blur-sm'
+          ? 'bg-[#0F2B66] border-b border-white/12 shadow-sm'
+          : 'bg-[#0F2B66]/95 border-b border-white/10 backdrop-blur-sm'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:px-8 lg:px-10">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
-          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#19C6B5]"
+          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#36A9B8]"
         >
           IWCMPQC 2027
         </a>
@@ -98,14 +95,14 @@ export function Navbar() {
               <a
                 key={item.id}
                 href={item.href}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#19C6B5] ${
-                  isActive ? 'text-[#73DCE8]' : 'text-slate-200/90 hover:text-white'
+                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#36A9B8] ${
+                  isActive ? 'text-[#8FE3EE]' : 'text-white/90 hover:text-white'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#19C6B5] transition-transform duration-200 origin-left ${
+                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#36A9B8] transition-transform duration-200 origin-left ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -114,13 +111,13 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action (+ mobile hamburger on small screens) */}
+        {/* Zone 3: 1 primary action (+ mobile hamburger) */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href={REGISTRATION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center rounded-sm bg-[#19C6B5] px-4 py-2 text-xs font-semibold tracking-wide text-[#07152F] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#73DCE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#73DCE8]"
+            className="hidden sm:inline-flex items-center justify-center rounded-sm bg-[#1D8A99] px-4 py-2 text-xs font-semibold tracking-wide text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#36A9B8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FE3EE]"
           >
             Register Now
           </a>
@@ -129,7 +126,7 @@ export function Navbar() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/15 text-white transition-colors hover:bg-white/10 md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#19C6B5]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-white transition-colors hover:bg-white/10 md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#36A9B8]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -140,15 +137,15 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-white/10 bg-[#07152F] px-5 pb-6 pt-4 md:hidden max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="border-t border-white/12 bg-[#0F2B66] px-5 pb-6 pt-3 md:hidden max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
-          <ul className="grid grid-cols-1 divide-y divide-white/8">
+          <ul className="grid grid-cols-1 divide-y divide-white/10">
             {MOBILE_ALL_LINKS.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3 text-sm font-medium text-slate-100 transition-colors hover:text-[#73DCE8]"
+                  className="block py-3 text-sm font-medium text-white/95 transition-colors hover:text-[#8FE3EE]"
                 >
                   {link.label}
                 </a>
@@ -160,7 +157,7 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileOpen(false)}
-            className="mt-5 flex w-full items-center justify-center rounded-sm bg-[#19C6B5] px-5 py-3 text-sm font-semibold text-[#07152F] transition-colors hover:bg-[#73DCE8]"
+            className="mt-5 flex w-full items-center justify-center rounded-sm bg-[#1D8A99] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#36A9B8]"
           >
             Register Now
           </a>
