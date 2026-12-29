@@ -222,7 +222,13 @@ export function ContactAndFooter() {
 
           <div className="mt-12 flex flex-col gap-4 border-t border-white/12 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
             <p>© 2027 IWCMPQC 2027 · GRI Dindigul & CUSAT Kochi</p>
-            <div className="flex flex-wrap items-center gap-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a
+                href={`mailto:${CONVENOR_EMAIL}`}
+                className="font-mono text-slate-300 hover:text-[#73DCE8]"
+              >
+                {CONVENOR_EMAIL}
+              </a>
               <a
                 href={`mailto:${CONFERENCE_EMAIL}`}
                 className="font-mono text-slate-300 hover:text-[#73DCE8]"

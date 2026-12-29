@@ -13,12 +13,33 @@ const TRACK_FILTERS: { id: TopicTrack; label: string; count: number }[] = [
 
 export function TopicsSection() {
   const [activeTrack, setActiveTrack] = useState<TopicTrack>('all');
-  const [expandedTopic, setExpandedTopic] = useState<string | null>('02');
+  const [expandedSet, setExpandedSet] = useState<Set<string>>(() => new Set(['02']));
 
   const filteredTopics = useMemo(() => {
     if (activeTrack === 'all') return RESEARCH_TOPICS;
     return RESEARCH_TOPICS.filter((topic) => topic.track === activeTrack);
   }, [activeTrack]);
+
+  const allExpanded =
+    filteredTopics.length > 0 &&
+    filteredTopics.every((t) => expandedSet.has(t.number));
+
+  const toggleTopic = (num: string) => {
+    setExpandedSet((prev) => {
+      const next = new Set(prev);
+      if (next.has(num)) next.delete(num);
+      else next.add(num);
+      return next;
+    });
+  };
+
+  const handleToggleAll = () => {
+    if (allExpanded) {
+      setExpandedSet(new Set());
+    } else {
+      setExpandedSet(new Set(filteredTopics.map((t) => t.number)));
+    }
+  };
 
   return (
     <section id="topics" className="bg-white py-20 sm:py-28">
@@ -33,42 +54,52 @@ export function TopicsSection() {
                 Eleven Core Research Themes
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#4A5B76]">
-                Filter by mathematical discipline or select any topic to inspect its notation and core focus areas.
+                Filter by mathematical discipline or expand any topic to inspect its mathematical notation and key concepts.
               </p>
             </div>
 
-            {/* Interactive Track Filter Controls */}
-            <div
-              role="tablist"
-              aria-label="Filter research topics by mathematical area"
-              className="flex flex-wrap items-center gap-1 rounded-sm border border-slate-200 bg-[#F3F6FB] p-1"
-            >
-              {TRACK_FILTERS.map((filter) => {
-                const isSelected = activeTrack === filter.id;
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveTrack(filter.id)}
-                    className={`rounded-sm px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102B5C] ${
-                      isSelected
-                        ? 'bg-[#07152F] text-white'
-                        : 'text-[#17243A] hover:bg-white/70 hover:text-[#07152F]'
-                    }`}
-                  >
-                    {filter.label}{' '}
-                    <span
-                      className={`font-mono tabular-nums ${
-                        isSelected ? 'text-[#73DCE8]' : 'text-slate-400'
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              {/* Interactive Track Filter Controls */}
+              <div
+                role="tablist"
+                aria-label="Filter research topics by mathematical area"
+                className="flex flex-wrap items-center gap-1 rounded-sm border border-slate-200 bg-[#F3F6FB] p-1"
+              >
+                {TRACK_FILTERS.map((filter) => {
+                  const isSelected = activeTrack === filter.id;
+                  return (
+                    <button
+                      key={filter.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setActiveTrack(filter.id)}
+                      className={`rounded-sm px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102B5C] ${
+                        isSelected
+                          ? 'bg-[#07152F] text-white'
+                          : 'text-[#17243A] hover:bg-white/70 hover:text-[#07152F]'
                       }`}
                     >
-                      ({filter.count})
-                    </span>
-                  </button>
-                );
-              })}
+                      {filter.label}{' '}
+                      <span
+                        className={`font-mono tabular-nums ${
+                          isSelected ? 'text-[#73DCE8]' : 'text-slate-400'
+                        }`}
+                      >
+                        ({filter.count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleToggleAll}
+                className="inline-flex w-fit items-center justify-center rounded-sm border border-slate-200 bg-white px-3.5 py-2 font-mono text-[11px] font-medium text-[#102B5C] whitespace-nowrap transition-colors hover:border-[#102B5C] hover:bg-[#F3F6FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102B5C]"
+              >
+                {allExpanded ? 'Collapse all' : 'Expand all'}
+              </button>
             </div>
           </div>
         </RevealSection>
@@ -76,22 +107,26 @@ export function TopicsSection() {
         {/* Topics Grid */}
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredTopics.map((topic) => {
-            const isExpanded = expandedTopic === topic.number;
+            const isExpanded = expandedSet.has(topic.number);
             return (
               <article
                 key={topic.number}
-                className={`flex flex-col rounded-sm border transition-colors duration-200 ${
+                className={`flex flex-col overflow-hidden rounded-sm border transition-colors duration-200 ${
                   isExpanded
-                    ? 'border-[#102B5C] bg-[#F3F6FB]/75'
-                    : 'border-slate-200 bg-white hover:border-[#19C6B5]/70'
+                    ? 'border-[#102B5C] bg-[#F3F6FB]/70'
+                    : 'border-slate-200 bg-white hover:border-[#19C6B5]/80'
                 }`}
               >
+                <div
+                  aria-hidden="true"
+                  className={`h-[2px] w-full transition-colors duration-200 ${
+                    isExpanded ? 'bg-[#19C6B5]' : 'bg-transparent'
+                  }`}
+                />
                 <button
                   type="button"
                   aria-expanded={isExpanded}
-                  onClick={() =>
-                    setExpandedTopic((prev) => (prev === topic.number ? null : topic.number))
-                  }
+                  onClick={() => toggleTopic(topic.number)}
                   className="flex flex-1 flex-col p-6 text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#102B5C]"
                 >
                   <div className="flex w-full items-start justify-between gap-4">
@@ -108,7 +143,7 @@ export function TopicsSection() {
                     {topic.title}
                   </h3>
 
-                  <div className="mt-4 flex w-full items-center justify-between gap-2 pt-3 border-t border-slate-200/70">
+                  <div className="mt-auto flex w-full items-center justify-between gap-2 pt-5 border-t border-slate-200/70">
                     <span className="text-xs text-[#4A5B76]">{topic.trackLabel}</span>
                     <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#0B7A70]">
                       {isExpanded ? 'Hide' : 'Details'}
@@ -122,8 +157,10 @@ export function TopicsSection() {
                 </button>
 
                 {isExpanded && (
-                  <div className="border-t border-slate-200/80 bg-white/80 px-6 py-4">
-                    <p className="font-mono text-xs text-[#102B5C]">{topic.symbol}</p>
+                  <div className="border-t border-slate-200/80 bg-white/85 px-6 py-4">
+                    <p className="font-mono text-xs font-medium text-[#102B5C]">
+                      {topic.symbol}
+                    </p>
                     <p className="mt-2.5 text-xs leading-relaxed text-[#4A5B76]">
                       {topic.keywords.join(' · ')}
                     </p>
