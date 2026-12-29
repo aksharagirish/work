@@ -10,6 +10,7 @@ import { RevealSection } from './RevealSection';
 const QUICK_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Institutions', href: '#institutions' },
+  { label: 'Partners', href: '#partners' },
   { label: 'Research Topics', href: '#topics' },
   { label: 'Call for Papers', href: '#call-for-papers' },
   { label: 'Guidelines', href: '#guidelines' },

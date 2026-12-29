@@ -13,6 +13,7 @@ const PRIMARY_NAV = [
 const MOBILE_ALL_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Organizing Institutions', href: '#institutions' },
+  { label: 'Partners & Associates', href: '#partners' },
   { label: 'Research Topics', href: '#topics' },
   { label: 'Call for Papers', href: '#call-for-papers' },
   { label: 'Guidelines', href: '#guidelines' },

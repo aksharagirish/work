@@ -5,6 +5,9 @@ export const CONFERENCE_EMAIL = 'icmpqc2027@gmail.com';
 export const HERO_IMAGE = '/src/assets/images/hero_quantum_lattice_1798435235683.jpg';
 export const ABOUT_IMAGE = '/src/assets/images/about_topology_sculpture_1798435237087.jpg';
 export const INDUSTRY_IMAGE = '/src/assets/images/industry_matrix_band_1798435237602.jpg';
+export const QUANTUM_IMAGE = '/src/assets/images/quantum_computing_core_1798521774270.jpg';
+export const MODELLING_IMAGE = '/src/assets/images/math_modelling_surface_1798521775687.jpg';
+export const PQC_PRISM_IMAGE = '/src/assets/images/pqc_lattice_prism_1798521773463.jpg';
 
 export interface HighlightItem {
   value: string;
@@ -43,6 +46,10 @@ export interface InstitutionProfile {
   description: string[];
   bullets?: string[];
   highlightMeta: string;
+  logoSrc?: string;
+  logoAlt?: string;
+  campusImageSrc?: string;
+  campusImageAlt?: string;
 }
 
 export const INSTITUTIONS: InstitutionProfile[] = [
@@ -100,6 +107,112 @@ export const INSTITUTIONS: InstitutionProfile[] = [
       'Its scholars are frequently admitted to IITs, IMSc, ISI, and TIFR.',
       'Actively champions advanced research in pure and applied mathematics.',
     ],
+  },
+];
+
+export interface PartnerOrganization {
+  id: string;
+  name: string;
+  displayLabel?: string;
+  subtitle?: string;
+  tier: 'host' | 'associated';
+  logoSrc?: string;
+  logoAlt: string;
+}
+
+export const ORGANIZING_PARTNERS: PartnerOrganization[] = [
+  {
+    id: 'gri',
+    name: 'The Gandhigram Rural Institute (GRI)',
+    displayLabel: 'GRI',
+    subtitle: 'Deemed to be University · Dindigul · Workshop Host (22–24 Feb 2027)',
+    tier: 'host',
+    logoAlt: 'Official logo of The Gandhigram Rural Institute (GRI), Deemed to be University',
+  },
+  {
+    id: 'cusat',
+    name: 'Cochin University of Science and Technology (CUSAT)',
+    displayLabel: 'CUSAT',
+    subtitle: 'Kochi, Kerala · Conference Host (25–27 Feb 2027)',
+    tier: 'host',
+    logoAlt: 'Official logo of Cochin University of Science and Technology (CUSAT)',
+  },
+];
+
+export const ASSOCIATED_ORGANIZATIONS: PartnerOrganization[] = [
+  {
+    id: 'kireap',
+    name: 'KIREAP',
+    tier: 'associated',
+    logoAlt: 'KIREAP logo',
+  },
+  {
+    id: 'geojit',
+    name: 'GEOJIT',
+    tier: 'associated',
+    logoAlt: 'GEOJIT logo',
+  },
+  {
+    id: 'south-indian-bank',
+    name: 'South Indian Bank',
+    tier: 'associated',
+    logoAlt: 'South Indian Bank logo',
+  },
+  {
+    id: 'greenfn',
+    name: 'greenfn',
+    tier: 'associated',
+    logoAlt: 'greenfn logo',
+  },
+  {
+    id: 'gccoss',
+    name: 'GCCOSS',
+    tier: 'associated',
+    logoAlt: 'GCCOSS logo',
+  },
+  {
+    id: 'ageless',
+    name: 'ageless',
+    tier: 'associated',
+    logoAlt: 'ageless logo',
+  },
+  {
+    id: 'ssofia',
+    name: 'ssofia',
+    tier: 'associated',
+    logoAlt: 'ssofia logo',
+  },
+];
+
+export interface ResearchVisualPillar {
+  number: string;
+  title: string;
+  caption: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+export const RESEARCH_VISUAL_PILLARS: ResearchVisualPillar[] = [
+  {
+    number: '01',
+    title: 'Mathematical Modelling',
+    caption: 'Abstract algebra, linear algebra, functional analysis, fuzzy logic, and numerical methods underpinning resilient security frameworks.',
+    imageSrc: MODELLING_IMAGE,
+    imageAlt: 'Sculpted dark slate hyperbolic saddle surface with fine cyan parametric coordinate contours representing mathematical modelling',
+  },
+  {
+    number: '02',
+    title: 'Quantum Computing & Dynamics',
+    caption: 'Interdisciplinary investigations spanning quantum computing, quantum dynamics, and algorithmic developments for emerging technologies.',
+    imageSrc: QUANTUM_IMAGE,
+    imageAlt: 'Precision concentric metallic and electric teal cryogenic ring geometry representing quantum computing dynamics',
+  },
+  {
+    number: '03',
+    title: 'Post-Quantum Cryptography',
+    caption: 'Lattice-based, multivariate, isogeny-based, and code-based cryptographic primitives engineered for the post-quantum era.',
+    imageSrc: PQC_PRISM_IMAGE,
+    imageAlt: 'Interlocking frosted optical glass polyhedral prisms connected by fine geometric lattice vectors representing post-quantum cryptography',
   },
 ];
 
@@ -410,6 +523,7 @@ export interface SpeakerEntry {
   affiliation: string;
   initials: string;
   region: 'India' | 'International';
+  photoSrc?: string;
 }
 
 export const INVITED_SPEAKERS: SpeakerEntry[] = [

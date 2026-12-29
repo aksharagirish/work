@@ -125,8 +125,21 @@ export function AboutAndInstitutions() {
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
             {INSTITUTIONS.map((inst, index) => (
               <RevealSection key={inst.code} delayMs={index * 60}>
-                <article className="flex h-full flex-col justify-between rounded-sm border border-slate-200/90 bg-white p-7 transition-colors duration-200 hover:border-[#102B5C]/40 sm:p-8">
-                  <div>
+                <article className="flex h-full flex-col overflow-hidden rounded-sm border border-slate-200/90 bg-white transition-colors duration-200 hover:border-[#102B5C]/40">
+                  {inst.campusImageSrc && (
+                    <div className="aspect-[16/9] w-full overflow-hidden border-b border-slate-200 bg-[#07152F]">
+                      <img
+                        src={inst.campusImageSrc}
+                        alt={inst.campusImageAlt ?? `${inst.name} campus`}
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          e.currentTarget.parentElement?.classList.add('hidden');
+                        }}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-7 sm:p-8">
                     <div className="flex items-baseline justify-between gap-4 border-b border-slate-100 pb-4">
                       <span className="font-mono text-xs font-semibold tracking-[0.12em] text-[#0B7A70] uppercase">
                         {inst.highlightMeta}

@@ -9,8 +9,10 @@ import { ContactAndFooter } from './components/ContactAndFooter';
 import { Hero } from './components/Hero';
 import { ImportantDatesSection } from './components/ImportantDatesSection';
 import { Navbar } from './components/Navbar';
+import { PartnersSection } from './components/PartnersSection';
 import { PeopleSection } from './components/PeopleSection';
 import { RegistrationSection } from './components/RegistrationSection';
+import { ResearchVisualsBand } from './components/ResearchVisualsBand';
 import { TopicsSection } from './components/TopicsSection';
 
 export default function App() {
@@ -26,6 +28,8 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <AboutAndInstitutions />
+        <PartnersSection />
+        <ResearchVisualsBand />
         <TopicsSection />
         <CallForPapersSection />
         <RegistrationSection />
