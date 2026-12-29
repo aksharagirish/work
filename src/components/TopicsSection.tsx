@@ -39,15 +39,15 @@ export function TopicsSection() {
   };
 
   return (
-    <section id="topics" className="bg-white py-20 sm:py-24">
+    <section id="topics" className="bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <RevealSection>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#1D8A99] uppercase">
-                Topics to be Covered
+              <p className="font-mono text-xs font-medium tracking-[0.14em] text-[#0E6E78]">
+                03 · Topics Covered
               </p>
-              <h2 className="mt-2.5 font-display text-3xl font-bold leading-tight tracking-tight text-[#0F2B66] sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-[-0.015em] text-[#081833] sm:text-4xl">
                 Eleven Core Research Themes
               </h2>
             </div>
@@ -56,7 +56,7 @@ export function TopicsSection() {
               <div
                 role="tablist"
                 aria-label="Filter research topics by mathematical area"
-                className="flex flex-wrap items-center gap-1 rounded-sm border border-slate-200 bg-[#F5F7FA] p-1"
+                className="flex flex-wrap items-center gap-1 rounded-sm border border-slate-200 bg-[#F4F7FA] p-1"
               >
                 {TRACK_FILTERS.map((filter) => {
                   const isSelected = activeTrack === filter.id;
@@ -67,16 +67,16 @@ export function TopicsSection() {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setActiveTrack(filter.id)}
-                      className={`rounded-sm px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150 ${
+                      className={`rounded-sm px-3 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                         isSelected
                           ? 'bg-[#0F2B66] text-white'
-                          : 'text-[#1A2740] hover:bg-white hover:text-[#0F2B66]'
+                          : 'text-[#142033] hover:bg-white hover:text-[#081833]'
                       }`}
                     >
                       {filter.label}{' '}
                       <span
                         className={`font-mono tabular-nums ${
-                          isSelected ? 'text-[#8FE3EE]' : 'text-slate-400'
+                          isSelected ? 'text-[#7FE0EA]' : 'text-slate-400'
                         }`}
                       >
                         ({filter.count})
@@ -89,7 +89,7 @@ export function TopicsSection() {
               <button
                 type="button"
                 onClick={handleToggleAll}
-                className="inline-flex w-fit items-center justify-center rounded-sm border border-slate-200 bg-white px-3.5 py-2 font-mono text-[11px] font-medium text-[#0F2B66] whitespace-nowrap transition-colors hover:border-[#0F2B66] hover:bg-[#F5F7FA]"
+                className="inline-flex w-fit items-center justify-center rounded-sm border border-slate-200 bg-white px-3.5 py-2 font-mono text-[11px] font-medium text-[#0F2B66] whitespace-nowrap shrink-0 transition-colors hover:border-[#0F2B66] hover:bg-[#F4F7FA]"
               >
                 {allExpanded ? 'Collapse all' : 'Expand all'}
               </button>
@@ -97,24 +97,18 @@ export function TopicsSection() {
           </div>
         </RevealSection>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredTopics.map((topic) => {
             const isExpanded = expandedSet.has(topic.number);
             return (
               <article
                 key={topic.number}
-                className={`flex flex-col overflow-hidden rounded-sm border transition-colors duration-200 ${
+                className={`flex flex-col overflow-hidden rounded-sm border transition-colors duration-150 ${
                   isExpanded
-                    ? 'border-[#0F2B66] bg-[#F5F7FA]'
+                    ? 'border-[#0F2B66] bg-[#F4F7FA]'
                     : 'border-slate-200 bg-white hover:border-[#1D8A99]'
                 }`}
               >
-                <div
-                  aria-hidden="true"
-                  className={`h-[2px] w-full ${
-                    isExpanded ? 'bg-[#1D8A99]' : 'bg-transparent'
-                  }`}
-                />
                 <button
                   type="button"
                   aria-expanded={isExpanded}
@@ -122,23 +116,23 @@ export function TopicsSection() {
                   className="flex flex-1 flex-col p-6 text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0F2B66]"
                 >
                   <div className="flex w-full items-start justify-between gap-4">
-                    <span className="font-mono text-2xl font-semibold tracking-tight text-[#0F2B66] tabular-nums">
-                      {topic.number}.
+                    <span className="font-mono text-2xl font-medium tracking-tight text-[#0F2B66] tabular-nums">
+                      {topic.number}
                     </span>
                     <TopicGlyph
                       number={topic.number}
-                      className="h-11 w-11 shrink-0 text-[#0F2B66]/80"
+                      className="h-11 w-11 shrink-0 text-[#0F2B66]/75"
                     />
                   </div>
 
-                  <h3 className="mt-5 font-display text-lg font-semibold leading-snug text-[#0F2B66]">
+                  <h3 className="mt-5 font-display text-lg font-semibold leading-snug text-[#081833]">
                     {topic.title}
                   </h3>
 
-                  <div className="mt-auto flex w-full items-center justify-between gap-2 pt-5 border-t border-slate-200/80">
-                    <span className="text-xs text-[#4C5D78]">{topic.trackLabel}</span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#1D8A99]">
-                      {isExpanded ? 'Hide' : 'Details'}
+                  <div className="mt-auto flex w-full items-center justify-between gap-2 border-t border-slate-200/80 pt-4">
+                    <span className="text-xs text-[#4A5B75]">{topic.trackLabel}</span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#0E6E78]">
+                      {isExpanded ? 'Hide' : 'Notation'}
                       {isExpanded ? (
                         <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
                       ) : (
@@ -153,7 +147,7 @@ export function TopicsSection() {
                     <p className="font-mono text-xs font-medium text-[#0F2B66]">
                       {topic.symbol}
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-[#4C5D78]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#4A5B75]">
                       {topic.keywords.join(' · ')}
                     </p>
                   </div>

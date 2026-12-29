@@ -6,23 +6,24 @@ const PRIMARY_NAV = [
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Topics', href: '#topics', id: 'topics' },
   { label: 'Call for Papers', href: '#call-for-papers', id: 'call-for-papers' },
+  { label: 'Fees', href: '#registration', id: 'registration' },
   { label: 'Speakers', href: '#speakers', id: 'speakers' },
-  { label: 'Registration', href: '#registration', id: 'registration' },
 ];
 
 const MOBILE_ALL_LINKS = [
-  { label: 'Partners & Organizers', href: '#partners' },
-  { label: 'About', href: '#about' },
-  { label: 'Institutions', href: '#institutions' },
-  { label: 'Topics', href: '#topics' },
+  { label: 'Home', href: '#top' },
+  { label: 'About Conference', href: '#about' },
+  { label: 'Organizing Institutions', href: '#institutions' },
+  { label: 'Topics Covered', href: '#topics' },
   { label: 'Call for Papers', href: '#call-for-papers' },
-  { label: 'Registration & Fees', href: '#registration' },
+  { label: 'Submission Guidelines', href: '#guidelines' },
+  { label: 'Registration Fees', href: '#registration' },
   { label: 'Day 3 Industry Pass', href: '#day-3-pass' },
   { label: 'Important Dates', href: '#dates' },
-  { label: 'Invited Speakers', href: '#speakers' },
   { label: 'Organizing Committee', href: '#committee' },
+  { label: 'Invited Speakers', href: '#speakers' },
   { label: 'Advisory Committee', href: '#advisory' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact Information', href: '#contact' },
 ];
 
 export function Navbar() {
@@ -74,15 +75,15 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? 'bg-[#0F2B66] border-b border-white/12 shadow-sm'
-          : 'bg-[#0F2B66]/95 border-b border-white/10 backdrop-blur-sm'
+          ? 'border-b border-white/12 bg-[#081833]/98 shadow-sm backdrop-blur-md'
+          : 'border-b border-white/8 bg-[#081833]/80 backdrop-blur-sm'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:px-8 lg:px-10">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Brand wordmark (single text element) */}
         <a
           href="#top"
-          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#36A9B8]"
+          className="font-display text-xl font-semibold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2CB1BC]"
         >
           IWCMPQC 2027
         </a>
@@ -95,14 +96,14 @@ export function Navbar() {
               <a
                 key={item.id}
                 href={item.href}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#36A9B8] ${
-                  isActive ? 'text-[#8FE3EE]' : 'text-white/90 hover:text-white'
+                className={`relative py-1 text-[13px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2CB1BC] ${
+                  isActive ? 'text-[#7FE0EA]' : 'text-slate-200 hover:text-white'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#36A9B8] transition-transform duration-200 origin-left ${
+                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left bg-[#2CB1BC] transition-transform duration-200 ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -111,13 +112,13 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action (+ mobile hamburger) */}
+        {/* Zone 3: 1 primary action + mobile drawer toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href={REGISTRATION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center rounded-sm bg-[#1D8A99] px-4 py-2 text-xs font-semibold tracking-wide text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#36A9B8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FE3EE]"
+            className="hidden sm:inline-flex items-center justify-center rounded-sm bg-[#1D8A99] px-4 py-2 text-xs font-semibold tracking-wide text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2CB1BC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7FE0EA]"
           >
             Register Now
           </a>
@@ -126,18 +127,18 @@ export function Navbar() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-white transition-colors hover:bg-white/10 md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#36A9B8]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 text-white transition-colors hover:bg-white/10 md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2CB1BC]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
+      {/* Mobile drawer with links to all 13 sections */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-white/12 bg-[#0F2B66] px-5 pb-6 pt-3 md:hidden max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/12 bg-[#081833] px-5 pb-6 pt-2 md:hidden"
         >
           <ul className="grid grid-cols-1 divide-y divide-white/10">
             {MOBILE_ALL_LINKS.map((link) => (
@@ -145,7 +146,7 @@ export function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3 text-sm font-medium text-white/95 transition-colors hover:text-[#8FE3EE]"
+                  className="block py-3 text-sm font-medium text-slate-100 transition-colors hover:text-[#7FE0EA]"
                 >
                   {link.label}
                 </a>
@@ -157,7 +158,7 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileOpen(false)}
-            className="mt-5 flex w-full items-center justify-center rounded-sm bg-[#1D8A99] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#36A9B8]"
+            className="mt-5 flex w-full items-center justify-center rounded-sm bg-[#1D8A99] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2CB1BC]"
           >
             Register Now
           </a>

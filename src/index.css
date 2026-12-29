@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 @theme {
+  --color-navy-abyss: #081833;
+  --color-navy-deep: #0B1F42;
   --color-navy-primary: #0F2B66;
-  --color-navy-deep: #091E4A;
-  --color-navy-muted: #173A80;
+  --color-navy-muted: #1B3B7B;
+  --color-teal-deep: #0E6E78;
   --color-teal-primary: #1D8A99;
-  --color-cyan-accent: #36A9B8;
-  --color-slate-surface: #F5F7FA;
-  --color-ink: #1A2740;
-  --color-ink-muted: #4C5D78;
+  --color-teal-light: #2CB1BC;
+  --color-teal-glow: #7FE0EA;
+  --color-slate-surface: #F4F7FA;
+  --color-ink: #142033;
+  --color-ink-muted: #4A5B75;
 
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -24,8 +27,13 @@
     background-color: #ffffff;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3 {
     font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h4, h5, h6 {
+    font-family: var(--font-sans);
     text-wrap: balance;
   }
 }
@@ -34,7 +42,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle hero entrance animations (compositor-only, respecting reduced motion) */
+/* Subtle hero entrance animations (compositor-only) */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
@@ -47,19 +55,19 @@
 }
 
 .animate-hero-in {
-  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-hero-delay-1 {
-  animation-delay: 75ms;
+  animation-delay: 80ms;
 }
 
 .animate-hero-delay-2 {
-  animation-delay: 150ms;
+  animation-delay: 160ms;
 }
 
 .animate-hero-delay-3 {
-  animation-delay: 225ms;
+  animation-delay: 240ms;
 }
 
 /* Scroll reveal helper */
@@ -69,7 +77,7 @@
 
 .reveal-hidden {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
 }
 
 .reveal-visible {
@@ -77,12 +85,32 @@
   transform: translateY(0);
 }
 
-/* Subtle architectural coordinate grid for academic surfaces */
+/* Architectural coordinate lattice grid for academic surfaces */
 .bg-math-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 43, 102, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 43, 102, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(15, 43, 102, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 43, 102, 0.038) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* Subtle dark coordinate lattice for cryptography panels */
+.bg-crypto-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(127, 224, 234, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(127, 224, 234, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Subtle diagonal geometric weave for speaker monogram plates */
+.bg-monogram-lattice {
+  background-color: #0B1F42;
+  background-image:
+    linear-gradient(135deg, rgba(127, 224, 234, 0.08) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(127, 224, 234, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(127, 224, 234, 0.06) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(127, 224, 234, 0.06) 25%, #0B1F42 25%);
+  background-position: 10px 0, 10px 0, 0 0, 0 0;
+  background-size: 20px 20px;
 }
 
 @media (prefers-reduced-motion: reduce) {
