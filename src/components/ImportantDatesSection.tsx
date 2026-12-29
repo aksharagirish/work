@@ -1,14 +1,6 @@
-import { useEffect, useState } from 'react';
 import { IMPORTANT_DATES } from '../data/conferenceData';
+import { CONFERENCE_START_ISO, useCountdown } from './CountdownTimer';
 import { RevealSection } from './RevealSection';
-
-interface CountdownState {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-  started: boolean;
-}
 
 const PHASE_LABELS: Record<string, string> = {
   '01': 'Registration Deadline',
@@ -17,30 +9,8 @@ const PHASE_LABELS: Record<string, string> = {
   '04': 'Conference · CUSAT',
 };
 
-const WORKSHOP_START_MS = Date.parse('2027-02-22T00:00:00+05:30');
-
-function computeCountdown(): CountdownState {
-  const diff = WORKSHOP_START_MS - Date.now();
-  if (diff <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0, started: true };
-  }
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-    started: false,
-  };
-}
-
 export function ImportantDatesSection() {
-  const [countdown, setCountdown] = useState<CountdownState>(() => computeCountdown());
-
-  useEffect(() => {
-    const id = window.setInterval(() => setCountdown(computeCountdown()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
+  const countdown = useCountdown(CONFERENCE_START_ISO);
   const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
@@ -60,8 +30,8 @@ export function ImportantDatesSection() {
             <div className="rounded-sm border border-slate-200 bg-[#F4F7FA] px-6 py-4">
               <p className="text-[11px] font-medium tracking-[0.06em] text-[#4A5B75]">
                 {countdown.started
-                  ? 'IWCMPQC 2027 Opening Date Reached'
-                  : 'Countdown to Opening · 22 Feb 2027 (IST)'}
+                  ? 'IWCMPQC 2027 Conference Opening Date Reached'
+                  : 'Countdown to Conference · 25 Feb 2027 (IST)'}
               </p>
               {!countdown.started && (
                 <div className="mt-2 flex items-baseline gap-5 font-mono tabular-nums">

@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "Registration": {
+      "title": "Conference Registration",
+      "description": "Participant registration, bank transfer payment details, receipt reference, and verification status for IWCMPQC 2027.",
+      "type": "object",
+      "properties": {
+        "registrationId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^IWCMPQC27-[A-Z0-9]{6,12}$",
+          "description": "Unique human-readable registration identifier."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the registrant."
+        },
+        "ownerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "description": "Verified Google account email of the registrant."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Participant full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "description": "Contact email address for conference correspondence."
+        },
+        "mobile": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[+0-9()\\s\\-]+$",
+          "description": "Participant mobile number."
+        },
+        "institution": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "description": "Institution or university name."
+        },
+        "designation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Academic or professional designation."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Faculty / Industrialists",
+            "Full Time Research Scholars",
+            "Part Time Research Scholars",
+            "Students"
+          ],
+          "description": "Participant category from the brochure."
+        },
+        "registrationType": {
+          "type": "string",
+          "enum": [
+            "Workshop Only",
+            "Conference Only",
+            "Both Workshop and Conference",
+            "Day 3 Exclusive Industry Session Pass"
+          ],
+          "description": "Selected event registration track."
+        },
+        "registrationTypeSlug": {
+          "type": "string",
+          "enum": ["workshop", "conference", "both", "day3"],
+          "description": "Normalized slug used for atomic duplicate prevention."
+        },
+        "day3SubCategory": {
+          "type": "string",
+          "enum": [
+            "",
+            "Students",
+            "Researchers (PhD / Post-Doctoral Scholars)",
+            "Faculty / Industry Delegates"
+          ],
+          "description": "Sub-category required when Day 3 Exclusive Industry Session Pass is selected."
+        },
+        "amountPayable": {
+          "type": "integer",
+          "description": "Exact brochure registration fee in INR."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending Payment",
+            "Payment Submitted",
+            "Under Verification",
+            "Confirmed",
+            "Rejected"
+          ],
+          "description": "Current payment and verification lifecycle status."
+        },
+        "utrReference": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "Bank transfer transaction reference or UTR number."
+        },
+        "paymentDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "description": "Payment transfer date in YYYY-MM-DD format."
+        },
+        "receiptId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "description": "Server-assigned UUID referencing the private uploaded receipt file."
+        },
+        "receiptFileName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 180,
+          "description": "Original sanitized receipt filename."
+        },
+        "receiptMimeType": {
+          "type": "string",
+          "enum": ["", "image/jpeg", "image/png", "application/pdf"],
+          "description": "Validated MIME type of the uploaded receipt."
+        },
+        "receiptSize": {
+          "type": "integer",
+          "description": "Receipt file size in bytes (max 5242880)."
+        },
+        "adminRemarks": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Remarks recorded by an administrator during verification."
+        },
+        "verifiedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 254,
+          "description": "Email of the administrator who last verified or rejected payment."
+        },
+        "acknowledgementEmailStatus": {
+          "type": "string",
+          "enum": ["pending", "sent", "smtp_unconfigured", "failed"],
+          "description": "Delivery status of the submission acknowledgement email."
+        },
+        "confirmationEmailStatus": {
+          "type": "string",
+          "enum": ["pending", "sent", "smtp_unconfigured", "failed"],
+          "description": "Delivery status of the post-approval payment confirmation email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "registrationId",
+        "ownerUid",
+        "ownerEmail",
+        "fullName",
+        "email",
+        "mobile",
+        "institution",
+        "designation",
+        "category",
+        "registrationType",
+        "registrationTypeSlug",
+        "day3SubCategory",
+        "amountPayable",
+        "status",
+        "utrReference",
+        "paymentDate",
+        "receiptId",
+        "receiptFileName",
+        "receiptMimeType",
+        "receiptSize",
+        "adminRemarks",
+        "verifiedBy",
+        "acknowledgementEmailStatus",
+        "confirmationEmailStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RegistrationKey": {
+      "title": "Registration Duplicate Guard Key",
+      "description": "Atomic uniqueness lock preventing duplicate registrations per verified user and registration track.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "registrationId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^IWCMPQC27-[A-Z0-9]{6,12}$"
+        },
+        "registrationTypeSlug": {
+          "type": "string",
+          "enum": ["workshop", "conference", "both", "day3"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "registrationId", "registrationTypeSlug", "createdAt"]
+    },
+    "Admin": {
+      "title": "Authorized Administrator",
+      "description": "Server/console-managed allowlist of additional conference administrator UIDs.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Conference registrations isolated by ownerUid; readable and verifiable by admins only."
+    },
+    "/registrationKeys/{keyId}": {
+      "schema": { "$ref": "#/entities/RegistrationKey" },
+      "description": "Composite uniqueness lock documents (${ownerUid}__${registrationTypeSlug}) preventing duplicate submissions."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Read-only administrator allowlist managed via Firebase Console."
+    }
+  }
+}

@@ -1,0 +1,311 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+
+    function isAdmin() {
+      return isVerified()
+        && (
+          request.auth.token.email == 'aksharang5@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidEmail(val) {
+      return val is string
+        && val.size() >= 5
+        && val.size() <= 254
+        && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidFee(data) {
+      return (
+        (data.registrationType == 'Workshop Only' && data.registrationTypeSlug == 'workshop' && data.day3SubCategory == '' && (
+          (data.category == 'Faculty / Industrialists' && data.amountPayable == 1500)
+          || (data.category == 'Full Time Research Scholars' && data.amountPayable == 1000)
+          || (data.category == 'Part Time Research Scholars' && data.amountPayable == 1250)
+          || (data.category == 'Students' && data.amountPayable == 500)
+        ))
+        || (data.registrationType == 'Conference Only' && data.registrationTypeSlug == 'conference' && data.day3SubCategory == '' && (
+          (data.category == 'Faculty / Industrialists' && data.amountPayable == 3500)
+          || (data.category == 'Full Time Research Scholars' && data.amountPayable == 2500)
+          || (data.category == 'Part Time Research Scholars' && data.amountPayable == 3000)
+          || (data.category == 'Students' && data.amountPayable == 1500)
+        ))
+        || (data.registrationType == 'Both Workshop and Conference' && data.registrationTypeSlug == 'both' && data.day3SubCategory == '' && (
+          (data.category == 'Faculty / Industrialists' && data.amountPayable == 4500)
+          || (data.category == 'Full Time Research Scholars' && data.amountPayable == 3000)
+          || (data.category == 'Part Time Research Scholars' && data.amountPayable == 3750)
+          || (data.category == 'Students' && data.amountPayable == 1500)
+        ))
+        || (data.registrationType == 'Day 3 Exclusive Industry Session Pass' && data.registrationTypeSlug == 'day3' && (
+          (data.day3SubCategory == 'Students' && data.amountPayable == 500)
+          || (data.day3SubCategory == 'Researchers (PhD / Post-Doctoral Scholars)' && data.amountPayable == 750)
+          || (data.day3SubCategory == 'Faculty / Industry Delegates' && data.amountPayable == 1000)
+        ))
+      );
+    }
+
+    function isValidRegistration(data) {
+      let requiredKeys = [
+        'registrationId',
+        'ownerUid',
+        'ownerEmail',
+        'fullName',
+        'email',
+        'mobile',
+        'institution',
+        'designation',
+        'category',
+        'registrationType',
+        'registrationTypeSlug',
+        'day3SubCategory',
+        'amountPayable',
+        'status',
+        'utrReference',
+        'paymentDate',
+        'receiptId',
+        'receiptFileName',
+        'receiptMimeType',
+        'receiptSize',
+        'adminRemarks',
+        'verifiedBy',
+        'acknowledgementEmailStatus',
+        'confirmationEmailStatus',
+        'createdAt',
+        'updatedAt'
+      ];
+      return data.keys().hasAll(requiredKeys)
+        && data.keys().hasOnly(requiredKeys)
+        && data.registrationId is string
+        && data.registrationId.size() >= 10
+        && data.registrationId.size() <= 32
+        && data.registrationId.matches('^IWCMPQC27-[A-Z0-9]{6,12}$')
+        && isValidId(data.ownerUid)
+        && isValidEmail(data.ownerEmail)
+        && data.fullName is string
+        && data.fullName.size() >= 2
+        && data.fullName.size() <= 120
+        && isValidEmail(data.email)
+        && data.mobile is string
+        && data.mobile.size() >= 7
+        && data.mobile.size() <= 24
+        && data.mobile.matches('^[+0-9()\\s\\-]+$')
+        && data.institution is string
+        && data.institution.size() >= 2
+        && data.institution.size() <= 200
+        && data.designation is string
+        && data.designation.size() >= 2
+        && data.designation.size() <= 120
+        && data.category in [
+          'Faculty / Industrialists',
+          'Full Time Research Scholars',
+          'Part Time Research Scholars',
+          'Students'
+        ]
+        && data.registrationType in [
+          'Workshop Only',
+          'Conference Only',
+          'Both Workshop and Conference',
+          'Day 3 Exclusive Industry Session Pass'
+        ]
+        && data.registrationTypeSlug in ['workshop', 'conference', 'both', 'day3']
+        && data.day3SubCategory in [
+          '',
+          'Students',
+          'Researchers (PhD / Post-Doctoral Scholars)',
+          'Faculty / Industry Delegates'
+        ]
+        && data.amountPayable is int
+        && isValidFee(data)
+        && data.status in [
+          'Pending Payment',
+          'Payment Submitted',
+          'Under Verification',
+          'Confirmed',
+          'Rejected'
+        ]
+        && data.utrReference is string
+        && data.utrReference.size() <= 100
+        && data.paymentDate is string
+        && data.paymentDate.size() <= 20
+        && (data.paymentDate == '' || data.paymentDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))
+        && data.receiptId is string
+        && data.receiptId.size() <= 64
+        && (data.receiptId == '' || data.receiptId.matches('^[a-f0-9\\-]{36}$'))
+        && data.receiptFileName is string
+        && data.receiptFileName.size() <= 180
+        && data.receiptMimeType in ['', 'image/jpeg', 'image/png', 'application/pdf']
+        && data.receiptSize is int
+        && data.receiptSize >= 0
+        && data.receiptSize <= 5242880
+        && data.adminRemarks is string
+        && data.adminRemarks.size() <= 500
+        && data.verifiedBy is string
+        && data.verifiedBy.size() <= 254
+        && data.acknowledgementEmailStatus in ['pending', 'sent', 'smtp_unconfigured', 'failed']
+        && data.confirmationEmailStatus in ['pending', 'sent', 'smtp_unconfigured', 'failed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRegistrationKey(data) {
+      let requiredKeys = ['ownerUid', 'registrationId', 'registrationTypeSlug', 'createdAt'];
+      return data.keys().hasAll(requiredKeys)
+        && data.keys().hasOnly(requiredKeys)
+        && isValidId(data.ownerUid)
+        && data.registrationId is string
+        && data.registrationId.matches('^IWCMPQC27-[A-Z0-9]{6,12}$')
+        && data.registrationTypeSlug in ['workshop', 'conference', 'both', 'day3']
+        && data.createdAt is timestamp;
+    }
+
+    match /registrations/{registrationId} {
+      allow get: if isValidId(registrationId) && (
+        (isVerified() && existing().ownerUid == request.auth.uid)
+        || isAdmin()
+      );
+
+      allow list: if isAdmin() || (
+        isVerified() && resource.data.ownerUid == request.auth.uid
+      );
+
+      allow create: if isVerified()
+        && isValidId(registrationId)
+        && isValidRegistration(incoming())
+        && incoming().registrationId == registrationId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().ownerEmail == request.auth.token.email
+        && incoming().status == 'Pending Payment'
+        && incoming().utrReference == ''
+        && incoming().paymentDate == ''
+        && incoming().receiptId == ''
+        && incoming().receiptFileName == ''
+        && incoming().receiptMimeType == ''
+        && incoming().receiptSize == 0
+        && incoming().adminRemarks == ''
+        && incoming().verifiedBy == ''
+        && incoming().acknowledgementEmailStatus == 'pending'
+        && incoming().confirmationEmailStatus == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && !exists(/databases/$(database)/documents/registrationKeys/$(request.auth.uid + '__' + incoming().registrationTypeSlug))
+        && existsAfter(/databases/$(database)/documents/registrationKeys/$(request.auth.uid + '__' + incoming().registrationTypeSlug))
+        && getAfter(/databases/$(database)/documents/registrationKeys/$(request.auth.uid + '__' + incoming().registrationTypeSlug)).data.registrationId == registrationId;
+
+      allow update: if isVerified()
+        && isValidId(registrationId)
+        && isValidRegistration(incoming())
+        && incoming().registrationId == existing().registrationId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().ownerEmail == existing().ownerEmail
+        && incoming().category == existing().category
+        && incoming().registrationType == existing().registrationType
+        && incoming().registrationTypeSlug == existing().registrationTypeSlug
+        && incoming().day3SubCategory == existing().day3SubCategory
+        && incoming().amountPayable == existing().amountPayable
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Verified Admin can verify/reject payments, add remarks, and record email status
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status',
+            'adminRemarks',
+            'verifiedBy',
+            'confirmationEmailStatus',
+            'acknowledgementEmailStatus',
+            'updatedAt'
+          ]))
+          // Tier 2: Owner submitting or re-submitting payment proof (blocked once Confirmed)
+          || (
+            existing().ownerUid == request.auth.uid
+            && existing().status in ['Pending Payment', 'Rejected']
+            && incoming().status == 'Payment Submitted'
+            && incoming().utrReference.size() >= 4
+            && incoming().paymentDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+            && incoming().receiptId.matches('^[a-f0-9\\-]{36}$')
+            && incoming().receiptSize > 0
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'utrReference',
+              'paymentDate',
+              'receiptId',
+              'receiptFileName',
+              'receiptMimeType',
+              'receiptSize',
+              'updatedAt'
+            ])
+          )
+          // Tier 2: Owner recording initial acknowledgement email dispatch status
+          || (
+            existing().ownerUid == request.auth.uid
+            && existing().status in ['Pending Payment', 'Payment Submitted']
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'acknowledgementEmailStatus',
+              'updatedAt'
+            ])
+          )
+        );
+
+      // Preserve audit history: disallow client-side deletion
+      allow delete: if false;
+    }
+
+    match /registrationKeys/{keyId} {
+      allow get: if isValidId(keyId) && isVerified() && (
+        keyId == request.auth.uid + '__workshop'
+        || keyId == request.auth.uid + '__conference'
+        || keyId == request.auth.uid + '__both'
+        || keyId == request.auth.uid + '__day3'
+        || isAdmin()
+      );
+      allow list: if false;
+      allow create: if isVerified()
+        && isValidId(keyId)
+        && isValidRegistrationKey(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && keyId == request.auth.uid + '__' + incoming().registrationTypeSlug
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/registrations/$(incoming().registrationId))
+        && getAfter(/databases/$(database)/documents/registrations/$(incoming().registrationId)).data.ownerUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (
+        (isVerified() && request.auth.uid == adminUid)
+        || isAdmin()
+      );
+      allow list, create, update, delete: if false;
+    }
+  }
+}

@@ -5,6 +5,7 @@ import {
   ORGANIZING_PARTNERS,
   REGISTRATION_URL,
 } from '../data/conferenceData';
+import { HeroCountdown } from './CountdownTimer';
 import { LogoAsset } from './LogoAsset';
 import { MathLatticeCanvas } from './MathLatticeCanvas';
 
@@ -98,6 +99,8 @@ export function Hero() {
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
+
+            <HeroCountdown />
           </div>
         </div>
       </div>

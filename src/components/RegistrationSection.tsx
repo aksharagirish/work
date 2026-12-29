@@ -6,10 +6,13 @@ import {
   REGISTRATION_FEES,
   REGISTRATION_URL,
 } from '../data/conferenceData';
+import { AdminDashboard } from './AdminDashboard';
+import { RegistrationPortal } from './RegistrationPortal';
 import { RevealSection } from './RevealSection';
 
 export function RegistrationSection() {
   const [industryBgError, setIndustryBgError] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
 
   return (
     <>
@@ -99,11 +102,23 @@ export function RegistrationSection() {
               </table>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-[#4A5B75]">
-              Workshop: 22–24 February 2027 (GRI, Dindigul) · Conference: 25–27 February 2027 (CUSAT, Kochi) · Last date of registration: 31 January 2027.
+              Workshop: 22–24 February 2027 (GRI, Dindigul) · Conference: 25–27 February 2027 (CUSAT, Kochi) · Last date of registration: 31 January 2027 · External backup portal:{' '}
+              <a
+                href={REGISTRATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[#0E6E78] underline underline-offset-2 hover:text-[#081833]"
+              >
+                mathcon.vercel.app
+              </a>
             </p>
           </RevealSection>
+
+          <RegistrationPortal onOpenAdmin={() => setAdminOpen(true)} />
         </div>
       </section>
+
+      {adminOpen && <AdminDashboard onClose={() => setAdminOpen(false)} />}
 
       {/* 8. Day 3 Exclusive Industry Session Pass */}
       <section
